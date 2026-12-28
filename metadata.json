@@ -1,0 +1,8 @@
+{
+  "name": "Remix Shadow System Expansion Hub",
+  "description": "Integrate advanced user profiles, performance analytics, and AI assistants into your existing project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

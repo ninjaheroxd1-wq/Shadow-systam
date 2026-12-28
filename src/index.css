@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Cairo', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+    --font-arabic: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --shadow-bg: #08080e;
+    --shadow-surface: #10101a;
+    --shadow-elevated: #161625;
+    --shadow-border: rgba(148, 138, 194, 0.14);
+    --shadow-border-strong: rgba(148, 138, 194, 0.28);
+    --shadow-text: #ebe9f2;
+    --shadow-muted: #9893ad;
+    --shadow-accent: #7c5cff;
+    --shadow-accent-soft: rgba(124, 92, 255, 0.16);
+    --shadow-gold: #d4a84b;
+    --shadow-crimson: #d94662;
+    --shadow-emerald: #2ea87e;
+  }
+
+  :root[data-accent='crimson'] {
+    --shadow-accent: #d94662;
+    --shadow-accent-soft: rgba(217, 70, 98, 0.16);
+  }
+
+  :root[data-accent='amber'] {
+    --shadow-accent: #d4a84b;
+    --shadow-accent-soft: rgba(212, 168, 75, 0.16);
+  }
+
+  :root[data-accent='cyan'] {
+    --shadow-accent: #38bdf8;
+    --shadow-accent-soft: rgba(56, 189, 248, 0.16);
+  }
+
+  :root[data-accent='emerald'] {
+    --shadow-accent: #2ea87e;
+    --shadow-accent-soft: rgba(46, 168, 126, 0.16);
+  }
+
+  /* Dynamic Time-of-Day App Atmosphere */
+  :root[data-time='dawn'].dark {
+    --shadow-bg: #110b14;
+    --shadow-surface: #1b1220;
+    --shadow-elevated: #25172b;
+    --sky-glow-1: rgba(249, 115, 22, 0.22);
+    --sky-glow-2: rgba(236, 72, 153, 0.14);
+  }
+  :root[data-time='day'].dark {
+    --shadow-bg: #08101c;
+    --shadow-surface: #0f1a2c;
+    --shadow-elevated: #16243b;
+    --sky-glow-1: rgba(56, 189, 248, 0.22);
+    --sky-glow-2: rgba(234, 179, 8, 0.12);
+  }
+  :root[data-time='sunset'].dark {
+    --shadow-bg: #150b12;
+    --shadow-surface: #21121c;
+    --shadow-elevated: #2d1826;
+    --sky-glow-1: rgba(244, 63, 94, 0.22);
+    --sky-glow-2: rgba(245, 158, 11, 0.18);
+  }
+  :root[data-time='night'].dark {
+    --shadow-bg: #070710;
+    --shadow-surface: #0f0f1b;
+    --shadow-elevated: #161627;
+    --sky-glow-1: rgba(124, 92, 255, 0.22);
+    --sky-glow-2: rgba(212, 168, 75, 0.08);
+  }
+
+  /* Subtle Calendar Season Ambient Tint */
+  :root[data-season='winter'] {
+    --season-accent: #60a5fa;
+    --season-glow: rgba(96, 165, 250, 0.14);
+  }
+  :root[data-season='spring'] {
+    --season-accent: #34d399;
+    --season-glow: rgba(52, 211, 153, 0.14);
+  }
+  :root[data-season='summer'] {
+    --season-accent: #f59e0b;
+    --season-glow: rgba(245, 158, 11, 0.15);
+  }
+  :root[data-season='autumn'] {
+    --season-accent: #f97316;
+    --season-glow: rgba(249, 115, 22, 0.15);
+  }
+
+  :root:not(.dark) {
+    --shadow-bg: #f3f1f7;
+    --shadow-surface: #ffffff;
+    --shadow-elevated: #eae6f2;
+    --shadow-border: rgba(34, 28, 56, 0.12);
+    --shadow-border-strong: rgba(34, 28, 56, 0.24);
+    --shadow-text: #181426;
+    --shadow-muted: #5b5570;
+    --sky-glow-1: rgba(124, 92, 255, 0.08);
+    --sky-glow-2: rgba(249, 115, 22, 0.06);
+  }
+
+  html {
+    background-color: var(--shadow-bg);
+    color: var(--shadow-text);
+    font-family: var(--font-arabic);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[dir='ltr'] {
+    font-family: var(--font-body);
+  }
+
+  html[data-scale='sm'] {
+    font-size: 14px;
+  }
+  html[data-scale='md'] {
+    font-size: 16px;
+  }
+  html[data-scale='lg'] {
+    font-size: 17.5px;
+  }
+
+  body {
+    background-color: var(--shadow-bg);
+    color: var(--shadow-text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 138, 194, 0.25) transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Reduced motion & low-perf mode */
+.reduced-motion *,
+.low-perf * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.high-contrast {
+  --shadow-border: rgba(255, 255, 255, 0.42);
+  --shadow-muted: #d1cbe6;
+}
+
+/* Safe area padding for Android/iOS standalone PWA */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* Atmospheric backdrop glow shifting smoothly with Time of Day */
+.shadow-noise {
+  background-image: radial-gradient(
+      ellipse 85% 55% at 50% -10%,
+      var(--sky-glow-1, rgba(124, 92, 255, 0.2)),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 65% 45% at 100% 100%,
+      var(--sky-glow-2, rgba(212, 168, 75, 0.08)),
+      transparent 65%
+    );
+}
+
+/* Clean print export styles */
+@media print {
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
